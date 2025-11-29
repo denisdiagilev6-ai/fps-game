@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battlefield Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Menu Screen -->
+    <div id="menu-screen">
+        <div class="menu-container">
+            <h1>⚔️ BATTLEFIELD ONLINE ⚔️</h1>
+            <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+            <button id="play-btn">DEPLOY</button>
+            <div class="controls-info">
+                <h3>Controls:</h3>
+                <p>WASD - Move | SHIFT - Sprint | SPACE - Jump</p>
+                <p>Mouse - Look | Left Click - Shoot | R - Reload</p>
+                <p>1-5 - Switch Weapons | T - Chat | ESC - Menu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" style="display: none;">
+        <!-- Crosshair -->
+        <div id="crosshair">
+            <div class="crosshair-line top"></div>
+            <div class="crosshair-line bottom"></div>
+            <div class="crosshair-line left"></div>
+            <div class="crosshair-line right"></div>
+            <div class="crosshair-dot"></div>
+        </div>
+        
+        <!-- Hit Marker -->
+        <div id="hit-marker" class="hidden">
+            <div class="hit-line"></div>
+            <div class="hit-line"></div>
+            <div class="hit-line"></div>
+            <div class="hit-line"></div>
+        </div>
+        
+        <!-- HUD -->
+        <div id="hud">
+            <!-- Health -->
+            <div id="health-bar">
+                <div id="health-fill"></div>
+                <span id="health-text">100</span>
+            </div>
+            
+            <!-- Ammo -->
+            <div id="ammo-display">
+                <span id="ammo-current">30</span>
+                <span class="ammo-separator">/</span>
+                <span id="ammo-reserve">120</span>
+            </div>
+            
+            <!-- Weapon Name -->
+            <div id="weapon-name">Assault Rifle</div>
+            
+            <!-- Minimap -->
+            <div id="minimap">
+                <canvas id="minimap-canvas"></canvas>
+            </div>
+            
+            <!-- Score -->
+            <div id="scoreboard">
+                <span class="team-red">RED: <span id="score-red">0</span></span>
+                <span class="team-blue">BLUE: <span id="score-blue">0</span></span>
+            </div>
+            
+            <!-- Kill Feed -->
+            <div id="kill-feed"></div>
+            
+            <!-- Chat -->
+            <div id="chat-container">
+                <div id="chat-messages"></div>
+                <input type="text" id="chat-input" placeholder="Press T to chat..." style="display: none;">
+            </div>
+            
+            <!-- Damage Indicator -->
+            <div id="damage-overlay"></div>
+            
+            <!-- Reload Indicator -->
+            <div id="reload-indicator" class="hidden">
+                <div id="reload-bar"></div>
+                <span>RELOADING</span>
+            </div>
+        </div>
+        
+        <!-- Weapon Wheel -->
+        <div id="weapon-wheel" class="hidden">
+            <div class="weapon-slot" data-weapon="0">1 - Assault Rifle</div>
+            <div class="weapon-slot" data-weapon="1">2 - SMG</div>
+            <div class="weapon-slot" data-weapon="2">3 - Sniper</div>
+            <div class="weapon-slot" data-weapon="3">4 - Shotgun</div>
+            <div class="weapon-slot" data-weapon="4">5 - Pistol</div>
+        </div>
+        
+        <!-- Death Screen -->
+        <div id="death-screen" class="hidden">
+            <h2>YOU DIED</h2>
+            <p>Killed by: <span id="killed-by"></span></p>
+            <p>Respawning in <span id="respawn-timer">5</span>s</p>
+        </div>
+        
+        <!-- Scoreboard (Tab) -->
+        <div id="full-scoreboard" class="hidden">
+            <h2>SCOREBOARD</h2>
+            <div class="teams-container">
+                <div class="team-list red">
+                    <h3>RED TEAM</h3>
+                    <div id="red-team-players"></div>
+                </div>
+                <div class="team-list blue">
+                    <h3>BLUE TEAM</h3>
+                    <div id="blue-team-players"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
